@@ -1,5 +1,5 @@
 
-const CONFIG = require("../config");
+const CONFIG = require("./config");
 
 const BRAND = CONFIG.BRAND.NAME;
 const FOOTER = CONFIG.BRAND.FOOTER;
