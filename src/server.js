@@ -7,7 +7,7 @@ const cors = require("cors");
 const rateLimit = require("express-rate-limit");
 
 const CONFIG = require("./config");
-const healthRoutes = require("./routes/health");
+const healthRoutes = require("./health");
 const securityRoutes = require("./routes/security");
 
 const app = express();
