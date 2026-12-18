@@ -1,7 +1,7 @@
 
 const express = require("express");
 const os = require("os");
-const CONFIG = require("../config");
+const CONFIG = require("./config");
 
 const router = express.Router();
 
