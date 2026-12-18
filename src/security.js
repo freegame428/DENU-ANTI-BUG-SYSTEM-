@@ -1,122 +1,58 @@
 
-const crypto = require("crypto");
+const CONFIG = Object.freeze({
+  BRAND: {
+    NAME: "𝐃𝐄𝐍𝐔 🌐❗",
+    FULL_NAME: "𝐃𝐄𝐍𝐔 🌐❗ ANTI-BUG SYSTEM",
+    SLOGAN: "NO CRASH DAMAGE. MAXIMUM POSSIBLE PROTECTION.",
+    FOOTER: "🛡️ Powered by 𝐃𝐄𝐍𝐔 🌐❗"
+  },
 
-const SUSPICIOUS_EXTENSIONS = [
-  ".exe", ".apk", ".bat", ".cmd",
-  ".scr", ".msi", ".vbs", ".js"
-];
+  SYSTEM: {
+    VERSION: "1.0.0",
+    PORT: process.env.PORT || 3000,
+    TIMEZONE: "Asia/Colombo"
+  },
 
-const BLOCKED_PROTOCOLS = [
-  "javascript:",
-  "data:",
-  "file:",
-  "vbscript:"
-];
+  FEATURES: {
+    ANTI_BUG: true,
+    ANTI_CRASH: true,
+    ANTI_SPAM: true,
+    ANTI_LINK: true,
+    ANTI_CALL: false,
+    VIRUSTOTAL: false,
+    FILE_SCANNER: false,
+    SECURITY_ALERTS: true,
+    SECURITY_REPORTS: true,
+    ADMIN_PANEL: true,
+    WHATSAPP_CONNECTION: false
+  },
 
-function createSHA256(buffer) {
-  if (!Buffer.isBuffer(buffer)) {
-    throw new TypeError("Input must be a Buffer");
-  }
+  MENU: {
+    BANNER: true,
+    STYLISH_TEXT: true,
+    EMOJIS: true,
+    SHOW_VERSION: true
+  },
 
-  return crypto
-    .createHash("sha256")
-    .update(buffer)
-    .digest("hex");
-}
+  SECURITY: {
+    RATE_LIMIT: 100,
+    RATE_LIMIT_WINDOW: 900000,
+    MAX_JSON_SIZE: "1mb"
+  },
 
-function checkFileExtension(filename) {
-  if (typeof filename !== "string") {
-    return {
-      suspicious: true,
-      reason: "Invalid filename"
-    };
-  }
+  COMMANDS: [
+    "menu",
+    "alive",
+    "ping",
+    "status",
+    "uptime",
+    "version",
+    "owner",
+    "help",
+    "info",
+    "report",
+    "pair"
+  ]
+});
 
-  const extension = filename
-    .toLowerCase()
-    .slice(filename.lastIndexOf("."));
-
-  return {
-    suspicious: SUSPICIOUS_EXTENSIONS.includes(extension),
-    extension,
-    reason: SUSPICIOUS_EXTENSIONS.includes(extension)
-      ? "Potentially risky file extension"
-      : "No flagged extension detected"
-  };
-}
-
-function checkURL(input) {
-  if (typeof input !== "string" || input.length > 2048) {
-    return {
-      safe: false,
-      reason: "Invalid or oversized URL"
-    };
-  }
-
-  try {
-    const url = new URL(input);
-
-    if (!["http:", "https:"].includes(url.protocol)) {
-      return {
-        safe: false,
-        reason: "Unsupported URL protocol"
-      };
-    }
-
-    if (
-      url.username ||
-      url.password ||
-      url.hostname === "localhost" ||
-      url.hostname.endsWith(".local")
-    ) {
-      return {
-        safe: false,
-        reason: "URL requires additional security review"
-      };
-    }
-
-    return {
-      safe: true,
-      hostname: url.hostname,
-      reason: "No basic URL warning detected"
-    };
-  } catch {
-    return {
-      safe: false,
-      reason: "Invalid URL"
-    };
-  }
-}
-
-function analyzeText(text) {
-  if (typeof text !== "string") {
-    return {
-      suspicious: false,
-      reason: "Invalid text input"
-    };
-  }
-
-  const patterns = [
-    /verify.{0,30}password/i,
-    /send.{0,20}otp/i,
-    /account.{0,20}suspended/i,
-    /claim.{0,20}prize/i,
-    /urgent.{0,20}payment/i
-  ];
-
-  const matches = patterns.some(pattern => pattern.test(text));
-
-  return {
-    suspicious: matches,
-    reason: matches
-      ? "Potential scam indicators detected"
-      : "No configured scam indicators detected"
-  };
-}
-
-module.exports = {
-  createSHA256,
-  checkFileExtension,
-  checkURL,
-  analyzeText
-};
+module.exports = CONFIG;
